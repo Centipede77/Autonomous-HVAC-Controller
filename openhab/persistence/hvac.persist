@@ -1,0 +1,11 @@
+Strategies {
+    everyMinute : "0 * * * * ?"
+    default = everyChange
+}
+
+Items {
+    Zone1Temperature, Zone2Temperature, Zone3Temperature,
+    FusedIndoorTemperature, PMVIndex, CurrentPower,
+    TotalEnergyUsage, DailyEnergyConsumed, ComfortScore
+    : strategy = everyMinute, restoreOnStartup
+}

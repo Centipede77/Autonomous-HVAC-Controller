@@ -1,0 +1,28 @@
+rule "Energy Minimization Logic"
+when
+    Item CurrentPower changed or
+    Item DailyEnergyConsumed changed or
+    Item PeakLoadThreshold changed
+then
+    val power = if (CurrentPower.state instanceof Number) (CurrentPower.state as Number).doubleValue else 0.0
+    val consumed = if (DailyEnergyConsumed.state instanceof Number) (DailyEnergyConsumed.state as Number).doubleValue else 0.0
+    val peak = if (PeakLoadThreshold.state instanceof Number) (PeakLoadThreshold.state as Number).doubleValue else 3000.0
+    val budget = if (DailyEnergyBudget.state instanceof Number) (DailyEnergyBudget.state as Number).doubleValue else 30.0
+
+    if (power > peak) {
+        EnergyOptimizationStatus.postUpdate("PEAK_AVOIDANCE_ACTIVE")
+        VentilationState.postUpdate(OFF)
+    } else if (consumed > budget) {
+        EnergyOptimizationStatus.postUpdate("BUDGET_LIMIT_REACHED")
+        HeatingState.postUpdate(OFF)
+        CoolingState.postUpdate(OFF)
+    } else {
+        EnergyOptimizationStatus.postUpdate("OPTIMAL")
+    }
+
+    if (power < peak * 0.8) {
+        EstimatedSavings.postUpdate(15)
+    } else {
+        EstimatedSavings.postUpdate(5)
+    }
+end

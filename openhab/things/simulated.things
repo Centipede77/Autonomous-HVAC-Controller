@@ -1,0 +1,11 @@
+Thing mqtt:topic:weather "Simulated Weather" {
+  Channels:
+    Type number : outdoorTemp "Outdoor Temp" [ stateTopic="building/weather/temperature" ]
+    Type number : outdoorHumidity "Outdoor Humidity" [ stateTopic="building/weather/humidity" ]
+}
+
+Thing mqtt:topic:energy "Simulated Energy Meter" {
+  Channels:
+    Type number : currentPower "Current Power" [ stateTopic="building/energy/power" ]
+    Type number : totalEnergy "Total Energy" [ stateTopic="building/energy/total" ]
+}

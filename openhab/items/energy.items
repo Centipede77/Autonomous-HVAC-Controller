@@ -1,0 +1,5 @@
+Number DailyEnergyBudget "Daily Energy Budget [%.2f kWh]"
+Number DailyEnergyConsumed "Daily Energy Consumed [%.2f kWh]"
+Number PeakLoadThreshold "Peak Load Threshold [%.1f W]"
+String EnergyOptimizationStatus "Energy Optimization [%s]"
+Number EstimatedSavings "Estimated Savings [%.1f %%]"

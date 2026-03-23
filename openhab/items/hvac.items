@@ -1,0 +1,12 @@
+Number FusedIndoorTemperature "Fused Indoor Temperature [%.1f °C]"
+Number AverageOccupancy "Average Occupancy [%.0f]"
+
+String HVACMode "HVAC Mode [%s]"
+Number HVACSetpoint "HVAC Setpoint [%.1f °C]"
+Switch HeatingState "Heating"
+Switch CoolingState "Cooling"
+Switch VentilationState "Ventilation"
+
+Number PMVIndex "PMV Index [%.2f]"
+String ComfortStatus "Comfort Status [%s]"
+Number ComfortScore "Comfort Score [%.0f %%]"

@@ -1,0 +1,36 @@
+sitemap hvac label="Autonomous HVAC Controller"
+{
+    Frame label="Sensor Fusion" {
+        Text item=Zone1Temperature
+        Text item=Zone2Temperature
+        Text item=Zone3Temperature
+        Text item=FusedIndoorTemperature
+        Text item=AverageOccupancy
+        Text item=OutdoorTemperature
+        Text item=OutdoorHumidity
+    }
+
+    Frame label="HVAC Control" {
+        Text item=HVACMode
+        Text item=HVACSetpoint
+        Switch item=HeatingState
+        Switch item=CoolingState
+        Switch item=VentilationState
+    }
+
+    Frame label="Comfort Indicators" {
+        Text item=PMVIndex
+        Text item=ComfortStatus
+        Text item=ComfortScore
+    }
+
+    Frame label="Energy Dashboard" {
+        Text item=CurrentPower
+        Text item=TotalEnergyUsage
+        Text item=DailyEnergyBudget
+        Text item=DailyEnergyConsumed
+        Text item=PeakLoadThreshold
+        Text item=EnergyOptimizationStatus
+        Text item=EstimatedSavings
+    }
+}

@@ -1,0 +1,13 @@
+Number Zone1Temperature "Zone 1 Temperature [%.1f °C]"
+Number Zone2Temperature "Zone 2 Temperature [%.1f °C]"
+Number Zone3Temperature "Zone 3 Temperature [%.1f °C]"
+
+Switch Zone1Occupancy "Zone 1 Occupancy"
+Switch Zone2Occupancy "Zone 2 Occupancy"
+Switch Zone3Occupancy "Zone 3 Occupancy"
+
+Number OutdoorTemperature "Outdoor Temperature [%.1f °C]"
+Number OutdoorHumidity "Outdoor Humidity [%.1f %%]"
+
+Number TotalEnergyUsage "Total Energy Usage [%.2f kWh]"
+Number CurrentPower "Current Power [%.1f W]"

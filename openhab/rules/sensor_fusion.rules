@@ -1,0 +1,27 @@
+rule "Sensor Fusion for Indoor Temperature"
+when
+    Item Zone1Temperature changed or
+    Item Zone2Temperature changed or
+    Item Zone3Temperature changed
+then
+    val t1 = if (Zone1Temperature.state instanceof Number) (Zone1Temperature.state as Number).doubleValue else 22.0
+    val t2 = if (Zone2Temperature.state instanceof Number) (Zone2Temperature.state as Number).doubleValue else 22.0
+    val t3 = if (Zone3Temperature.state instanceof Number) (Zone3Temperature.state as Number).doubleValue else 22.0
+
+    val fused = (t1 * 0.4) + (t2 * 0.3) + (t3 * 0.3)
+    FusedIndoorTemperature.postUpdate(fused)
+end
+
+rule "Occupancy Fusion"
+when
+    Item Zone1Occupancy changed or
+    Item Zone2Occupancy changed or
+    Item Zone3Occupancy changed
+then
+    val o1 = if (Zone1Occupancy.state.toString == "ON") 1 else 0
+    val o2 = if (Zone2Occupancy.state.toString == "ON") 1 else 0
+    val o3 = if (Zone3Occupancy.state.toString == "ON") 1 else 0
+
+    val occupancy = o1 + o2 + o3
+    AverageOccupancy.postUpdate(occupancy)
+end

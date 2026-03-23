@@ -1,0 +1,29 @@
+rule "Comfort Optimization using PMV Approximation"
+when
+    Item FusedIndoorTemperature changed or
+    Item OutdoorHumidity changed or
+    Item AverageOccupancy changed
+then
+    val temp = if (FusedIndoorTemperature.state instanceof Number) (FusedIndoorTemperature.state as Number).doubleValue else 22.0
+    val hum = if (OutdoorHumidity.state instanceof Number) (OutdoorHumidity.state as Number).doubleValue else 50.0
+    val occ = if (AverageOccupancy.state instanceof Number) (AverageOccupancy.state as Number).doubleValue else 0.0
+
+    var Double pmv = 0.0
+    pmv = ((temp - 22.0) * 0.25) + ((hum - 50.0) * 0.01) + (occ * 0.05)
+
+    PMVIndex.postUpdate(pmv)
+
+    if (pmv >= -0.5 && pmv <= 0.5) {
+        ComfortStatus.postUpdate("COMFORTABLE")
+        ComfortScore.postUpdate(95)
+    } else if (pmv > 0.5 && pmv <= 1.0) {
+        ComfortStatus.postUpdate("SLIGHTLY_WARM")
+        ComfortScore.postUpdate(75)
+    } else if (pmv < -0.5 && pmv >= -1.0) {
+        ComfortStatus.postUpdate("SLIGHTLY_COOL")
+        ComfortScore.postUpdate(75)
+    } else {
+        ComfortStatus.postUpdate("UNCOMFORTABLE")
+        ComfortScore.postUpdate(50)
+    }
+end

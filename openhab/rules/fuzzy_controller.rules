@@ -1,0 +1,42 @@
+rule "Fuzzy HVAC Control"
+when
+    Item FusedIndoorTemperature changed or
+    Item OutdoorTemperature changed or
+    Item AverageOccupancy changed
+then
+    val temp = if (FusedIndoorTemperature.state instanceof Number) (FusedIndoorTemperature.state as Number).doubleValue else 22.0
+    val outdoor = if (OutdoorTemperature.state instanceof Number) (OutdoorTemperature.state as Number).doubleValue else 15.0
+    val occ = if (AverageOccupancy.state instanceof Number) (AverageOccupancy.state as Number).doubleValue else 0.0
+
+    var String mode = "IDLE"
+    var Number setpoint = 22.0
+
+    if (temp < 20 && occ > 0) {
+        mode = "HEATING"
+        setpoint = 23.5
+        HeatingState.postUpdate(ON)
+        CoolingState.postUpdate(OFF)
+        VentilationState.postUpdate(OFF)
+    } else if (temp > 25 && occ > 0) {
+        mode = "COOLING"
+        setpoint = 21.0
+        HeatingState.postUpdate(OFF)
+        CoolingState.postUpdate(ON)
+        VentilationState.postUpdate(OFF)
+    } else if (outdoor < 18 && temp >= 20 && temp <= 24) {
+        mode = "VENTILATION"
+        setpoint = 22.0
+        HeatingState.postUpdate(OFF)
+        CoolingState.postUpdate(OFF)
+        VentilationState.postUpdate(ON)
+    } else {
+        mode = "IDLE"
+        setpoint = 22.0
+        HeatingState.postUpdate(OFF)
+        CoolingState.postUpdate(OFF)
+        VentilationState.postUpdate(OFF)
+    }
+
+    HVACMode.postUpdate(mode)
+    HVACSetpoint.postUpdate(setpoint)
+end
